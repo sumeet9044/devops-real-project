@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-real-project
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-real-project
+  template:
+    metadata:
+      labels:
+        app: devops-real-project
+    spec:
+      containers:
+      - name: devops-real-project
+        image: your-dockerhub-username/devops-real-project
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
